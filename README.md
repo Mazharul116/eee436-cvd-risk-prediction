@@ -1,9 +1,9 @@
 # eee436-cvd-risk-prediction
 Cardiovascular Disease Risk Prediction on CAIR-CVD-2025
-# Cardiovascular Disease (CVD) Risk Prediction — EEE436: Introduction to Machine Learning Course Project
+# CVD Risk Prediction — EEE436 Machine Learning Project
 
 ## Overview
-This repository implements an end-to-end, leakage-isolated machine learning pipeline to classify patients into three cardiovascular disease risk tiers (**`HIGH`**, **`INTERMEDIARY`**, and **`LOW`**) using clinical, biochemical, anthropometric, and lifestyle screening features from the **CAIR-CVD-2025** Bangladeshi cohort.
+This repository implements an end-to-end, leakage-isolated machine learning pipeline for **CVD Risk Prediction**, classifying patients into three cardiovascular disease risk tiers (**`HIGH`**, **`INTERMEDIARY`**, and **`LOW`**) using clinical, biochemical, anthropometric, and lifestyle screening features from the **CAIR-CVD-2025** Bangladeshi cohort.
 
 To prevent data leakage and account for class imbalance, all domain feature transformations, missing-value imputations, scalers, and encoders are fitted strictly on training data inside scikit-learn `Pipeline` objects under a deterministic random seed (`RANDOM_STATE = 42`).
 
@@ -24,16 +24,16 @@ To prevent data leakage and account for class imbalance, all domain feature tran
 
 ## Repository Structure
 ```text
-CVD-CAIR-Risk-Classification/
+CVD-CAIR-Risk-Prediction/
 ├── README.md
 ├── requirements.txt
 ├── data/
 │   ├── README_DATA.md
-│   └── CAIR-CVD-2025.csv
+│   └── CVD Dataset.csv
 ├── notebooks/
-│   └── cvd_risk_pipeline.ipynb
+│   └── EEE436_CVD_risk_project.ipynb
 ├── src/
-│   └── run_pipeline.py
+│   └── eee436_cvd_risk_project.py
 └── outputs/
     ├── all_models_test_metrics.csv
     ├── per_class_test_metrics.csv
