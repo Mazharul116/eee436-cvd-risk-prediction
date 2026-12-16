@@ -24,7 +24,7 @@ To prevent data leakage and account for class imbalance, all domain feature tran
 
 ## Repository Structure
 ```text
-eee436-cvd-risk-classification/
+CVD-CAIR-Risk-Classification/
 ├── README.md
 ├── requirements.txt
 ├── data/
@@ -35,8 +35,19 @@ eee436-cvd-risk-classification/
 ├── src/
 │   └── run_pipeline.py
 └── outputs/
-    ├── nb_confusion_matrix.png
-    ├── rf_untuned_confusion_matrix.png
-    ├── rf_tuned_confusion_matrix.png
-    ├── xgb_untuned_confusion_matrix.png
-    └── xgb_tuned_confusion_matrix.png
+    ├── all_models_test_metrics.csv
+    ├── per_class_test_metrics.csv
+    ├── final_model_permutation_importance.csv
+    ├── final_model_error_pairs.csv
+    ├── cm_baseline_naive_bayes.csv
+    ├── cm_baseline_naive_bayes.png
+    ├── cm_complex_random_forest_untuned.csv
+    ├── cm_complex_random_forest_untuned.png
+    ├── cm_complex_random_forest_tuned.csv
+    ├── cm_complex_random_forest_tuned.png
+    ├── cm_complex_xgboost_untuned.csv
+    ├── cm_complex_xgboost_untuned.png
+    ├── cm_complex_xgboost_tuned.csv
+    ├── cm_complex_xgboost_tuned.png
+    ├── section13_results_summary.json
+    └── section13_results_summary.txt
