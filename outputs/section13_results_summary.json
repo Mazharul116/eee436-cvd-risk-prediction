@@ -1,0 +1,39 @@
+{
+  "final_selected_model": "Baseline (Naive Bayes)",
+  "binary_high_vs_rest_accuracy": 0.7582,
+  "total_test_samples": 153,
+  "total_correct": 102,
+  "total_errors": 51,
+  "error_pairs": [
+    {
+      "True Label": "HIGH",
+      "Predicted Label": "INTERMEDIARY",
+      "Error Count": 12
+    },
+    {
+      "True Label": "HIGH",
+      "Predicted Label": "LOW",
+      "Error Count": 11
+    },
+    {
+      "True Label": "INTERMEDIARY",
+      "Predicted Label": "HIGH",
+      "Error Count": 9
+    },
+    {
+      "True Label": "INTERMEDIARY",
+      "Predicted Label": "LOW",
+      "Error Count": 7
+    },
+    {
+      "True Label": "LOW",
+      "Predicted Label": "HIGH",
+      "Error Count": 5
+    },
+    {
+      "True Label": "LOW",
+      "Predicted Label": "INTERMEDIARY",
+      "Error Count": 7
+    }
+  ]
+}

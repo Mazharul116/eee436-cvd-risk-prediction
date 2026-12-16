@@ -1,0 +1,221 @@
+
+============================================================
+VALIDATION DESIGN SUMMARY (SECTION 4.6)
+============================================================
+Approach : Stratified 80/20 Train-Test Split + 5-Fold Stratified CV
+Note     : No patient/subject ID column present; rows treated as IID.
+
+============================================================
+1 & 2. DETAILED TEST PERFORMANCE & CONFUSION MATRICES
+============================================================
+
+------------------------------------------------------------
+MODEL: Baseline (Naive Bayes)
+------------------------------------------------------------
+Accuracy          : 0.6667
+Balanced Accuracy : 0.6210
+Macro Precision   : 0.6084
+Macro Recall      : 0.6210
+Macro F1-Score    : 0.6116
+Macro F2-Score    : 0.6164
+Weighted Precision: 0.6854
+Weighted Recall   : 0.6667
+Weighted F1-Score : 0.6735
+Weighted F2-Score : 0.6688
+ROC-AUC (OvR)     : 0.7806
+
+Per-Class Classification Report:
+              precision    recall  f1-score   support
+
+        HIGH     0.7846    0.6892    0.7338        74
+INTERMEDIARY     0.6833    0.7193    0.7009        57
+         LOW     0.3571    0.4545    0.4000        22
+
+    accuracy                         0.6667       153
+   macro avg     0.6084    0.6210    0.6116       153
+weighted avg     0.6854    0.6667    0.6735       153
+
+Confusion Matrix (rows = True, cols = Pred):
+              HIGH  INTERMEDIARY  LOW
+HIGH            51            12   11
+INTERMEDIARY     9            41    7
+LOW              5             7   10
+
+------------------------------------------------------------
+MODEL: Complex (Random Forest - Untuned)
+------------------------------------------------------------
+Accuracy          : 0.6405
+Balanced Accuracy : 0.5072
+Macro Precision   : 0.5924
+Macro Recall      : 0.5072
+Macro F1-Score    : 0.4840
+Macro F2-Score    : 0.4955
+Weighted Precision: 0.6236
+Weighted Recall   : 0.6405
+Weighted F1-Score : 0.6017
+Weighted F2-Score : 0.6234
+ROC-AUC (OvR)     : 0.8061
+
+Per-Class Classification Report:
+              precision    recall  f1-score   support
+
+        HIGH     0.6829    0.7568    0.7179        74
+INTERMEDIARY     0.5942    0.7193    0.6508        57
+         LOW     0.5000    0.0455    0.0833        22
+
+    accuracy                         0.6405       153
+   macro avg     0.5924    0.5072    0.4840       153
+weighted avg     0.6236    0.6405    0.6017       153
+
+Confusion Matrix (rows = True, cols = Pred):
+              HIGH  INTERMEDIARY  LOW
+HIGH            56            17    1
+INTERMEDIARY    16            41    0
+LOW             10            11    1
+
+------------------------------------------------------------
+MODEL: Complex (Random Forest - Tuned)
+------------------------------------------------------------
+Accuracy          : 0.6209
+Balanced Accuracy : 0.5336
+Macro Precision   : 0.5551
+Macro Recall      : 0.5336
+Macro F1-Score    : 0.5362
+Macro F2-Score    : 0.5332
+Weighted Precision: 0.6101
+Weighted Recall   : 0.6209
+Weighted F1-Score : 0.6110
+Weighted F2-Score : 0.6161
+ROC-AUC (OvR)     : 0.7950
+
+Per-Class Classification Report:
+              precision    recall  f1-score   support
+
+        HIGH     0.6986    0.6892    0.6939        74
+INTERMEDIARY     0.5821    0.6842    0.6290        57
+         LOW     0.3846    0.2273    0.2857        22
+
+    accuracy                         0.6209       153
+   macro avg     0.5551    0.5336    0.5362       153
+weighted avg     0.6101    0.6209    0.6110       153
+
+Confusion Matrix (rows = True, cols = Pred):
+              HIGH  INTERMEDIARY  LOW
+HIGH            51            17    6
+INTERMEDIARY    16            39    2
+LOW              6            11    5
+
+------------------------------------------------------------
+MODEL: Complex (XGBoost - Untuned)
+------------------------------------------------------------
+Accuracy          : 0.6536
+Balanced Accuracy : 0.5295
+Macro Precision   : 0.5546
+Macro Recall      : 0.5295
+Macro F1-Score    : 0.5159
+Macro F2-Score    : 0.5214
+Weighted Precision: 0.6251
+Weighted Recall   : 0.6536
+Weighted F1-Score : 0.6260
+Weighted F2-Score : 0.6408
+ROC-AUC (OvR)     : 0.7948
+
+Per-Class Classification Report:
+              precision    recall  f1-score   support
+
+        HIGH     0.7333    0.7432    0.7383        74
+INTERMEDIARY     0.5972    0.7544    0.6667        57
+         LOW     0.3333    0.0909    0.1429        22
+
+    accuracy                         0.6536       153
+   macro avg     0.5546    0.5295    0.5159       153
+weighted avg     0.6251    0.6536    0.6260       153
+
+Confusion Matrix (rows = True, cols = Pred):
+              HIGH  INTERMEDIARY  LOW
+HIGH            55            17    2
+INTERMEDIARY    12            43    2
+LOW              8            12    2
+
+------------------------------------------------------------
+MODEL: Complex (XGBoost - Tuned)
+------------------------------------------------------------
+Accuracy          : 0.6536
+Balanced Accuracy : 0.5282
+Macro Precision   : 0.5255
+Macro Recall      : 0.5282
+Macro F1-Score    : 0.5163
+Macro F2-Score    : 0.5220
+Weighted Precision: 0.6163
+Weighted Recall   : 0.6536
+Weighted F1-Score : 0.6294
+Weighted F2-Score : 0.6430
+ROC-AUC (OvR)     : 0.7729
+
+Per-Class Classification Report:
+              precision    recall  f1-score   support
+
+        HIGH     0.7179    0.7568    0.7368        74
+INTERMEDIARY     0.6364    0.7368    0.6829        57
+         LOW     0.2222    0.0909    0.1290        22
+
+    accuracy                         0.6536       153
+   macro avg     0.5255    0.5282    0.5163       153
+weighted avg     0.6163    0.6536    0.6294       153
+
+Confusion Matrix (rows = True, cols = Pred):
+              HIGH  INTERMEDIARY  LOW
+HIGH            56            14    4
+INTERMEDIARY    12            42    3
+LOW             10            10    2
+
+============================================================
+ALL MODELS TEST METRICS COMPARISON TABLE
+============================================================
+                            Model  Accuracy  Balanced Acc  Macro Prec  Macro Rec  Macro F1  Macro F2  Weighted Prec  Weighted Rec  Weighted F1  Weighted F2  ROC-AUC (OvR Macro)
+           Baseline (Naive Bayes)    0.6667        0.6210      0.6084     0.6210    0.6116    0.6164         0.6854        0.6667       0.6735       0.6688               0.7806
+Complex (Random Forest - Untuned)    0.6405        0.5072      0.5924     0.5072    0.4840    0.4955         0.6236        0.6405       0.6017       0.6234               0.8061
+  Complex (Random Forest - Tuned)    0.6209        0.5336      0.5551     0.5336    0.5362    0.5332         0.6101        0.6209       0.6110       0.6161               0.7950
+      Complex (XGBoost - Untuned)    0.6536        0.5295      0.5546     0.5295    0.5159    0.5214         0.6251        0.6536       0.6260       0.6408               0.7948
+        Complex (XGBoost - Tuned)    0.6536        0.5282      0.5255     0.5282    0.5163    0.5220         0.6163        0.6536       0.6294       0.6430               0.7729
+
+============================================================
+BINARY DIAGNOSTIC CHECK (HIGH RISK VS. NON-HIGH RISK)
+============================================================
+Binary (HIGH vs Rest) Test Accuracy : 0.7582
+
+============================================================
+FINAL SELECTED MODEL VS. BASELINE (NAIVE BAYES)
+============================================================
+Selection Rule       : Highest Macro F1 (tie-break: Bal Acc, Acc)
+Final Selected Model : Baseline (Naive Bayes)
+Baseline (Naive Bayes)-> Acc: 0.6667 | Bal Acc: 0.6210 | Macro F1: 0.6116 | Weighted F1: 0.6735
+Final Selected Model  -> Acc: 0.6667 | Bal Acc: 0.6210 | Macro F1: 0.6116 | Weighted F1: 0.6735
+
+============================================================
+4. TOP FEATURE DRIVERS (TRAIN PERMUTATION F1_MACRO): Baseline (Naive Bayes)
+============================================================
+                  Feature  Importance Mean  Importance Std
+           Smoking Status           0.0536          0.0087
+                      Age           0.0327          0.0094
+    Family History of CVD           0.0311          0.0057
+          Diabetes Status           0.0284          0.0075
+  Physical Activity Level           0.0201          0.0071
+    Estimated LDL (mg/dL)           0.0152          0.0064
+              Systolic BP           0.0123          0.0074
+                      BMI           0.0119          0.0113
+Total Cholesterol (mg/dL)           0.0071          0.0064
+              HDL (mg/dL)           0.0019          0.0046
+Note: Feature importance reflects predictive association, not causation.
+
+============================================================
+TEST-SET ERROR ANALYSIS: Baseline (Naive Bayes)
+============================================================
+Total test errors : 51 / 153
+Total correct     : 102 / 153
+  True 'HIGH        ' predicted as 'INTERMEDIARY': 12 cases
+  True 'HIGH        ' predicted as 'LOW         ': 11 cases
+  True 'INTERMEDIARY' predicted as 'HIGH        ': 9 cases
+  True 'LOW         ' predicted as 'INTERMEDIARY': 7 cases
+  True 'INTERMEDIARY' predicted as 'LOW         ': 7 cases
+  True 'LOW         ' predicted as 'HIGH        ': 5 cases
