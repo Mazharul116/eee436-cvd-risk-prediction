@@ -56,7 +56,7 @@ eee436-cvd-risk-prediction/
 ## Installation & Setup
 1. Clone this repository:
    ```bash
-   git clone [https://github.com/Mazharul116/eee436-cvd-risk-prediction.git](https://github.com/Mazharul116/eee436-cvd-risk-prediction.git)
+   git clone https://github.com/Mazharul116/eee436-cvd-risk-prediction.git
    cd eee436-cvd-risk-prediction
    ```
 2. Install required dependencies:
@@ -101,7 +101,3 @@ python src/eee436_cvd_risk_project.py
 
 ## Clinical & Ethical Disclaimer
 This pipeline is developed strictly for academic research and decision-support exploration in **EEE436 (Machine Learning)**. It is **not** a standalone medical diagnostic tool and must not be used for autonomous clinical triage without qualified physician oversight.
-    ├── cm_complex_xgboost_tuned.csv
-    ├── cm_complex_xgboost_tuned.png
-    ├── section13_results_summary.json
-    └── section13_results_summary.txt
