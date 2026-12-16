@@ -1,6 +1,6 @@
-# eee436-cvd-risk-classification
-Cardiovascular Disease Risk Level Classification on CAIR-CVD-2025
-# Cardiovascular Disease (CVD) Risk Level Classification — EEE436: Introduction to Machine Learning Course Project
+# eee436-cvd-risk-prediction
+Cardiovascular Disease Risk Prediction on CAIR-CVD-2025
+# Cardiovascular Disease (CVD) Risk Prediction — EEE436: Introduction to Machine Learning Course Project
 
 ## Overview
 This repository implements an end-to-end, leakage-isolated machine learning pipeline to classify patients into three cardiovascular disease risk tiers (**`HIGH`**, **`INTERMEDIARY`**, and **`LOW`**) using clinical, biochemical, anthropometric, and lifestyle screening features from the **CAIR-CVD-2025** Bangladeshi cohort.
