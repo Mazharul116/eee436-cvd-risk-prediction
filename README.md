@@ -34,19 +34,27 @@ eee436-cvd-risk-prediction/
 │   └── eee436_cvd_risk_project.py
 └── outputs/
     ├── all_models_test_metrics.csv
-    ├── per_class_test_metrics.csv
-    ├── final_model_permutation_importance.csv
-    ├── final_model_error_pairs.csv
+    ├── classification_metrics_prf2_plot.png
     ├── cm_baseline_naive_bayes.csv
     ├── cm_baseline_naive_bayes.png
-    ├── cm_complex_random_forest_untuned.csv
-    ├── cm_complex_random_forest_untuned.png
     ├── cm_complex_random_forest_tuned.csv
     ├── cm_complex_random_forest_tuned.png
-    ├── cm_complex_xgboost_untuned.csv
-    ├── cm_complex_xgboost_untuned.png
+    ├── cm_complex_random_forest_untuned.csv
+    ├── cm_complex_random_forest_untuned.png
     ├── cm_complex_xgboost_tuned.csv
     ├── cm_complex_xgboost_tuned.png
+    ├── cm_complex_xgboost_untuned.csv
+    ├── cm_complex_xgboost_untuned.png
+    ├── correlation_heatmap.png
+    ├── cv_performance_plot.png
+    ├── cv_performance_summary.csv
+    ├── feature_histograms_by_risk.png
+    ├── final_model_error_pairs.csv
+    ├── final_model_feature_importance.png
+    ├── final_model_permutation_importance.csv
+    ├── numeric_feature_correlation_matrix.csv
+    ├── per_class_test_metrics.csv
+    ├── roc_curves_ovr.png
     ├── section13_results_summary.json
     └── section13_results_summary.txt
 ```
