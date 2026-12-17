@@ -998,6 +998,8 @@ for err_cnt, t_lbl, p_lbl in error_pairs:
 
 print(f"\nSaved all Section 13 outputs to: {outputs_dir}")
 
+# For boxplots and outliers
+
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -1044,7 +1046,7 @@ candidate_cols = [
 ]
 box_cols = [c for c in candidate_cols if c in box_df.columns]
 
-# IQR Outlier Summary (1.5 * IQR rule on cleaned dataset)
+# 1. IQR Outlier Summary (1.5 * IQR rule on cleaned dataset)
 outlier_rows = []
 for col in box_cols:
     series = pd.to_numeric(box_df[col], errors="coerce").dropna()
@@ -1074,7 +1076,7 @@ outlier_summary_df.to_csv(outlier_csv_path, index=False)
 print("=== IQR OUTLIER SUMMARY (CLEANED DATASET) ===")
 display(outlier_summary_df)
 
-# Boxplots Across CVD Risk Tiers
+# 2. Boxplots Across CVD Risk Tiers
 if box_cols and target_col in box_df.columns:
     n_cols = 3
     n_rows = int(np.ceil(len(box_cols) / n_cols))
