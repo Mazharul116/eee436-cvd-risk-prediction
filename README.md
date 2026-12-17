@@ -48,11 +48,13 @@ eee436-cvd-risk-prediction/
     ├── correlation_heatmap.png
     ├── cv_performance_plot.png
     ├── cv_performance_summary.csv
+    ├── feature_boxplots_by_risk.png
     ├── feature_histograms_by_risk.png
     ├── final_model_error_pairs.csv
     ├── final_model_feature_importance.png
     ├── final_model_permutation_importance.csv
     ├── numeric_feature_correlation_matrix.csv
+    ├── numeric_feature_iqr_outliers.csv
     ├── per_class_test_metrics.csv
     ├── roc_curves_ovr.png
     ├── section13_results_summary.json
