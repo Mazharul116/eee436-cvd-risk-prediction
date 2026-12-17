@@ -1044,7 +1044,7 @@ candidate_cols = [
 ]
 box_cols = [c for c in candidate_cols if c in box_df.columns]
 
-# 1. IQR Outlier Summary (1.5 * IQR rule on cleaned dataset)
+# IQR Outlier Summary (1.5 * IQR rule on cleaned dataset)
 outlier_rows = []
 for col in box_cols:
     series = pd.to_numeric(box_df[col], errors="coerce").dropna()
@@ -1074,7 +1074,7 @@ outlier_summary_df.to_csv(outlier_csv_path, index=False)
 print("=== IQR OUTLIER SUMMARY (CLEANED DATASET) ===")
 display(outlier_summary_df)
 
-# 2. Boxplots Across CVD Risk Tiers
+# Boxplots Across CVD Risk Tiers
 if box_cols and target_col in box_df.columns:
     n_cols = 3
     n_rows = int(np.ceil(len(box_cols) / n_cols))
